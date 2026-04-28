@@ -2,9 +2,10 @@
 ARG BASE=ltsc2022
 FROM mcr.microsoft.com/windows/servercore:$BASE
 
-ARG SQL_EXE_URL='https://download.microsoft.com/download/3/8/d/38de7036-2433-4207-8eae-06e247e17b25/SQLServer2022-DEV-x64-ENU.exe' `
-    SQL_BOX_URL='https://download.microsoft.com/download/3/8/d/38de7036-2433-4207-8eae-06e247e17b25/SQLServer2022-DEV-x64-ENU.box' `
-    SQL_CU_URL='https://download.microsoft.com/download/a89001cb-9c99-48d3-9f14-ded054b35fe4/SQLServer2022-KB5065865-x64.exe'
+# Resolve Forward Link with (Invoke-WebRequest "https://go.microsoft.com/fwlink/?linkid=2344626&clcid=0x407&culture=de-de&country=de").BaseResponse.RequestMessage.RequestUri.OriginalString
+ARG SQL_EXE_URL='https://download.microsoft.com/download/dea8c210-c44a-4a9d-9d80-0c81578860c5/ENU/SQLServer2025-STDDEV-x64-ENU.exe' `
+    SQL_BOX_URL='https://download.microsoft.com/download/dea8c210-c44a-4a9d-9d80-0c81578860c5/ENU/SQLServer2025-STDDEV-x64-ENU.box' `
+    SQL_CU_URL='https://download.microsoft.com/download/69e0b8fc-1c50-41bd-a576-b9c66b2f302a/SQLServer2025-KB5081495-x64.exe'
 
 ENV sa_password="PleaseChangeMe!" `
     attach_dbs="[]"
@@ -32,7 +33,7 @@ RUN Invoke-WebRequest -Uri $env:SQL_EXE_URL -OutFile C:\SQL.exe; `
     $SqlTelemetryName = 'SQLTELEMETRY'; `
     Set-Service $SqlTelemetryName -startuptype manual ; `
     Stop-Service $SqlTelemetryName; `
-    $SqlNumber =  16; `
+    $SqlNumber =  17; `
     Set-ItemProperty -path ('HKLM:\software\microsoft\microsoft sql server\mssql' + $SqlNumber + '.MSSQLSERVER\mssqlserver\supersocketnetlib\tcp\ipall') -Name tcpdynamicports -Value ''; `
     Set-ItemProperty -path ('HKLM:\software\microsoft\microsoft sql server\mssql' + $SqlNumber + '.MSSQLSERVER\mssqlserver\supersocketnetlib\tcp\ipall') -Name tcpport -Value 1433; `
     Set-ItemProperty -path ('HKLM:\software\microsoft\microsoft sql server\mssql' + $SqlNumber + '.MSSQLSERVER\mssqlserver\') -Name LoginMode -Value 2
