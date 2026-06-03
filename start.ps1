@@ -22,7 +22,7 @@ Start-Service EventLog, MSSQLSERVER
 
 Write-Verbose "Changing SA login credentials"
 $sqlcmd = "ALTER LOGIN sa with password=" + "'" + $sa_password + "'" + ";ALTER LOGIN sa ENABLE;"
-& sqlcmd -b -Q $sqlcmd
+& sqlcmd -C -b -Q $sqlcmd
 if ($LASTEXITCODE -ne 0) { exit($LASTEXITCODE) }
 
 $attach_dbs_cleaned = $attach_dbs.TrimStart('\\').TrimEnd('\\')
@@ -41,7 +41,7 @@ if ($null -ne $dbs -And $dbs.Length -gt 0) {
         $sqlcmd = "IF EXISTS (SELECT 1 FROM SYS.DATABASES WHERE NAME = '" + $($db.dbName) + "') BEGIN EXEC sp_detach_db [$($db.dbName)] END;CREATE DATABASE [$($db.dbName)] ON $($files) FOR ATTACH;"
 
         Write-Verbose "Invoke-Sqlcmd -Query $($sqlcmd)"
-        & sqlcmd -b -Q $sqlcmd
+        & sqlcmd -C -b -Q $sqlcmd
         if ($LASTEXITCODE -ne 0) { exit($LASTEXITCODE) }
     }
 }
